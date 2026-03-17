@@ -1,0 +1,366 @@
+:root {
+  /* 整体背景：温暖的中性暖灰色 */
+  --apple-bg: #f4f1f0; 
+  --apple-sidebar: rgba(234, 231, 230, 0.85);
+  --apple-card: rgba(181, 198, 185, 0.85); /* 核心灰绿色 */
+  --apple-border: rgba(0, 0, 0, 0.05);
+  --apple-accent: #3a4d3f; /* 更亮的灰绿色强调色 */
+  --apple-danger: #ff3b30;
+  --apple-text: #4f5b53; /* 灰黑色文字 */
+  --apple-text-dim: rgba(79, 91, 83, 0.7);
+  --apple-accent-hover: #243127;
+  --card-hover-border: rgba(58, 77, 63, 0.4);
+
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --apple-blur: blur(25px) saturate(180%);
+}
+
+html, body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* 强制不显示滚动条 */
+  font-family: "SF Pro Display", "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 背景图片修复：设置在最外层布局上 --- */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  padding: 24px; 
+  gap: 20px;
+  transition: all 0.3s ease;
+
+  /* 将图片、线性遮罩、和径向渐变合为一体，确保不冲突 */
+  background-image: 
+    linear-gradient(rgba(244, 241, 240, 0.4), rgba(244, 241, 240, 0.6)), /* 配合苹果米色的遮罩 */
+    radial-gradient(circle at top left, rgba(255,255,255,0.4), transparent), /* 增加深度感 */
+    url("../assets/library back.jpg"); 
+  
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- 侧边栏：修复关闭状态与对齐 --- */
+.app-sidebar {
+  width: 260px;
+  background: var(--apple-sidebar);
+  backdrop-filter: var(--apple-blur);
+  -webkit-backdrop-filter: var(--apple-blur);
+  border: 1px solid var(--apple-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  flex-shrink: 0;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.sidebar-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  min-height: 40px;
+}
+
+.sidebar-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--apple-text);
+}
+
+.sidebar-subtitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--apple-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+.sidebar-spacer {
+  flex-grow: 1;
+}
+
+
+.app-layout.sidebar-closed .app-sidebar {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right: none;
+}
+
+
+/* 悬浮的显示按钮，避免遮挡卡片内容 */
+#btnShowSidebar {
+  position: fixed;
+  top: 24px;
+  left: 12px;
+  z-index: 20;
+}
+
+
+.app-layout.sidebar-closed #btnShowSidebar {
+  display: inline-flex !important;
+}
+
+/* --- 修正 Sign Out 按钮样式 --- */
+#btnSignOut::part(base) {
+  /* 移除之前的白色强制设置 */
+  color: #243127 !important; 
+  background-color: transparent !important;
+  border: 1px solid rgba(36, 49, 39, 0.2) !important; /* 带一点点深绿色的边框 */
+  transition: all 0.2s ease;
+}
+
+#btnSignOut::part(base):hover {
+  color: #ffffff !important; /* 悬停时文字变白 */
+  background-color: #243127 !important; /* 悬停时背景变深绿 */
+  border-color: #243127 !important;
+}
+
+/* 修正左侧小图标的颜色 */
+#btnSignOut sl-icon {
+  color: #243127;
+}
+
+#btnSignOut:hover sl-icon {
+  color: #ffffff;
+}
+
+#btnSignOut:hover {
+  opacity: 1;
+}
+
+/* 如果是 Shoelace 的按钮，需要通过 part 修改 */
+#btnSignOut::part(base) {
+  color: white;
+}
+
+/* --- 主内容区 --- */
+.app-main {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 40px;
+  background: transparent;
+  min-width: 0; /* 防止子元素撑开布局 */
+  transition: all 0.3s ease;
+}
+
+.main-toolbar {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.app-layout {
+  /* ...其他属性保持不变... */
+  /* 背景渐变改为基于新的暖灰色，增加深度 */
+  background: radial-gradient(circle at top left, #ffffff, var(--apple-bg));
+}
+
+
+.width-full {
+  width: 100%;
+}
+
+.width-full::part(base) {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* --- 项目卡片 (Apple Card Style) --- */
+.room-grid {
+  display: grid;
+  /* 使用 auto-fill，但不允许卡片缩得太小 */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+  gap: 20px;
+  height: 100%;
+  align-content: flex-start;
+}
+
+.room-card {
+  /* 2. 透明度逻辑更新 */
+  background: rgba(181, 198, 185, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* 3. 强制内部元素间距，防止挤压 */
+  transition: all 0.3s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  background: rgba(181, 198, 185, 0.65); 
+  /* 边框从纯白改为淡淡的深绿，增加层次 */
+  border-color: var(--card-hover-border); 
+  box-shadow: 0 15px 45px rgba(45, 58, 48, 0.15);
+}
+
+.room-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.room-name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+/* --- 项目 ID：配合新强调色 --- */
+.room-id {
+  background: transparent !important;
+  color: #4f5b53;
+  opacity: 0.6;
+  font-family: futura;
+  font-size: 14px;
+  padding: 0;
+}
+
+.room-desc {
+  font-size: 14px;
+  color: var(--apple-text-dim);
+  line-height: 1.5;
+  margin: 16px 0;
+}
+
+.room-card-bottom {
+  border-top: 1px solid var(--apple-border);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-meta {
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+
+.dialog-help {
+  margin-bottom: 16px;
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: -8px;
+}
+
+code {
+  font-family: monospace;
+  background: #222;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* --- 用户信息卡片 (iOS 小组件风格) --- */
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--apple-border);
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-size: 13px; /* 适当缩小字体 */
+  font-weight: 700;
+  line-height: 1; /* 强制行高为1，防止垂直偏移 */
+  
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden; /* 确保不溢出 */
+}
+
+.user-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  margin-top: 2px;
+  font-size: 12px;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- 强制覆盖 Shoelace 主按钮的颜色 (解决蓝变绿) --- */
+
+/* 1. 基础状态 */
+sl-button[variant="primary"]::part(base) {
+  background-color: #a9b8ab !important; /* 你参考图中的灰绿色 */
+  border-color: #a9b8ab !important;
+  color: #ffffff !important;
+}
+
+/* 2. 核心修正：悬停状态 (彻底告别亮蓝色) */
+sl-button[variant="primary"]::part(base):hover {
+  background-color: #243127 !important; /* 深绿色 */
+  border-color: #243127 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* 3. 点击激活状态 */
+sl-button[variant="primary"]::part(base):active {
+  background-color: #1a241d !important; /* 更深的绿色 */
+}
+
+/* --- 侧边栏内的图标按钮悬停也同步 --- */
+sl-icon-button:hover::part(base) {
+  color: #243127 !important;
+}
+
+/* 隐藏滚动条但保留功能 (苹果式极简) */
+.app-main::-webkit-scrollbar {
+  width: 8px;
+}
+.app-main::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+}

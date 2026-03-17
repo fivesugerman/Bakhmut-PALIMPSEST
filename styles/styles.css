@@ -1,0 +1,201 @@
+/* --- Apple 灰绿系统变量 --- */
+:root {
+  --apple-bg: #f4f1f0;
+  --apple-card: rgba(181, 198, 185, 0.75); /* 略微降低不透明度，让 3D 场景透出来 */
+  --apple-accent: #a9b8ab;
+  --apple-accent-hover: #243127; /* 悬停深绿色 */
+  --apple-text: #4f5b53;
+  --apple-text-dim: rgba(79, 91, 83, 0.7);
+  --apple-border: rgba(255, 255, 255, 0.6); /* 精致白边 */
+  
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --apple-blur: blur(20px) saturate(160%);
+}
+
+/* --- 基础设置 --- */
+* { box-sizing: border-box; }
+
+body {
+  background: transparent !important;
+}
+
+/* UI 根容器：确保不拦截 3D 旋转操作 */
+#ui-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* --- 通用面板 (Apple Glassmorphism) --- */
+.panel {
+  position: absolute;
+  pointer-events: auto; /* 面板内恢复点击 */
+  padding: 18px;
+  background: var(--apple-card);
+  backdrop-filter: var(--apple-blur);
+  -webkit-backdrop-filter: var(--apple-blur);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--apple-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+/* 1. 左上角信息面板 (Bakhmut Stats) */
+.panel.info {
+  top: 24px;
+  left: 24px;
+  min-width: 200px;
+}
+
+.panel.info h2 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 2. 底部工具栏 (3D Controls) */
+.panel.toolbar {
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 12px 24px;
+}
+
+/* 3. 右侧对话框 (AI Designer) */
+.panel.chat-container {
+  bottom: 30px;
+  right: 24px;
+  width: 320px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--apple-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+/* --- 交互元素：输入框与按钮 --- */
+
+/* 输入框：从纯黑改为浅色玻璃感 */
+#chatInput {
+  flex: 1;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.3);
+  color: var(--apple-text);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-md);
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+#chatInput:focus {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: var(--apple-accent);
+}
+
+/* 按钮：统一为深绿色悬停逻辑 */
+button, #btnSend {
+  padding: 10px 18px;
+  background: var(--apple-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover, #btnSend:hover {
+  background: var(--apple-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+button.active {
+  background: var(--apple-accent-hover);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* --- 气泡样式：苹果式对话界面 --- */
+
+.chat-bubble {
+  max-width: 90%;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border-radius: 18px;
+  line-height: 1.4;
+  font-size: 14px;
+  word-break: break-word;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* 用户气泡：深绿色 */
+.chat-bubble.user {
+  margin-left: auto;
+  background: var(--apple-accent-hover);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* 系统气泡（AI）：极浅灰绿玻璃 */
+.chat-bubble.sys {
+  margin-right: auto;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--apple-text);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-meta {
+  font-size: 10px;
+  opacity: 0.5;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* --- 针对 Parameters 面板中的所有滑块 --- */
+
+/* 1. 改变滑块的小圆点颜色 */
+sl-range::part(thumb) {
+  background-color: #a9b8ab !important; /* 灰绿色 */
+  border: 2px solid #ffffff !important; /* 白色边框增加精致感 */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 2. 改变滑块左侧已激活的轨道颜色 */
+sl-range::part(track-active) {
+  background-color: #a9b8ab !important;
+}
+
+/* 3. 悬停时的反馈 (变深绿色) */
+sl-range::part(thumb):hover {
+  background-color: #243127 !important;
+  border-color: #ffffff !important;
+}
+
+/* 4. 解决焦点环蓝色问题 */
+sl-range::part(base):focus-within {
+  --sl-focus-ring-color: rgba(169, 184, 171, 0.4);
+}
+
+
+
+/* 3. 移除面板内多余的黑色文字强制设置 */
+.panel.sliders label, 
+.panel.sliders span, 
+.panel.sliders div {
+  color: #4f5b53 !important; /* 改为你的主题灰黑色，而不是纯黑 */
+}

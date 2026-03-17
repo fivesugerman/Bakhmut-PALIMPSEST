@@ -1,0 +1,251 @@
+:root {
+  /* 背景渐变色：模仿参考图的深蓝到亮蓝 */
+  --bg-gradient: linear-gradient(135deg, #004aad 0%, #009dff 50%, #63ccff 100%);
+  
+  /* 玻璃层参数 */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  
+  /* 字体颜色 */
+  --text-white: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.85);
+  
+  /* 强调色（按钮）*/
+  --btn-white: #ffffff;
+  --btn-text: #1d1d1f;
+  
+  /* 苹果标志性的平滑圆角 */
+  --radius-lg: 18px; 
+  --radius-md: 12px;
+  
+  /* 极轻微的投影 */
+  --apple-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #050505; 
+  font-family: 'Inter', -apple-system, sans-serif; 
+}
+
+/* 强制使用 Inter 字体（最接近 Apple 的 SF Pro） */
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--apple-bg);
+  color: var(--apple-text);
+  -webkit-font-smoothing: antialiased; /* 让字体更平滑 */
+}
+
+/* center the login card */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+
+
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+    url("../assets/65583164_605.jpg"); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+}
+
+.login-card{
+  width: min(520px, 100%);
+  pointer-events: auto;
+}
+
+.login-card-inner::before {
+  content: "COORD: 48.5949° N, 37.9945° E | STATUS: ACTIVE"; 
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-family: futura;
+  font-size: 11px;
+  color: #ffffff; /* 确保这里是 #ffffff 或 white */
+  opacity: 0.6;
+}
+
+.login-card-inner {
+  background: var(--apple-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--apple-shadow);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  
+  /* 苹果风格的微光效果 */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-logo {
+  width: 56px;
+  height: 56px;
+  /* 核心修复：移除背景色和边框，设为透明 */
+  background: transparent !important; 
+  border: none !important;
+  box-shadow: none !important;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* 确保内部图片超出部分被隐藏，形成圆角 */
+  padding: 0;
+}
+
+/* 为新加入的图标图片设置圆角和比例 */
+.brand-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 保持比例并填满容器 */
+  border-radius: 12px; /* 这里可以调整图片的圆角大小 */
+  transition: transform 0.3s ease;
+}
+
+.login-logo:hover .brand-icon {
+  transform: scale(1.1); /* 悬停时稍微放大，增加交互感 */
+}
+
+
+.login-brand{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff; /* 确保这里是 #ffffff 或 white */
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  
+  /* 如果你想让它更有“发光”感，可以加一点投影 */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); 
+}
+
+.login-subtitle{
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.72);
+}
+
+/* 登录按钮：模拟 iOS/macOS 按钮 */
+.login-btn-primary {
+  background: var(--apple-text); /* 纯黑/极深灰按钮 */
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  padding: 14px;
+}
+
+.login-btn-primary:hover {
+  background: #424245; /* 略微变浅 */
+  transform: scale(1.02); /* 极轻微的缩放反馈 */
+}
+
+.login-divider{
+  margin: 24px 0;
+  height: 1px;
+  background: rgba(255,255,255,0.14);
+}
+
+/* button */
+.login-btn{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+
+  cursor: pointer;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.login-btn:hover{
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-1px);
+}
+
+.login-btn:active{
+  transform: translateY(0px);
+}
+
+.login-btn:focus{
+  outline: none;
+}
+
+.login-btn:focus-visible{
+  outline: 2px solid rgba(255,255,255,0.35);
+  outline-offset: 2px;
+}
+
+.login-btn-primary{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.22);
+}
+
+.login-btn-icon{
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.14);
+
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+}
+
+/* hint + footer */
+.login-hint{
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255,255,255,0.62);
+}
+
+.login-footer{
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.login-muted{
+  color: rgba(255,255,255,0.6);
+}
+
+.login-link{
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+}
+
+.login-link:hover{
+  border-bottom-color: rgba(255,255,255,0.55);
+}

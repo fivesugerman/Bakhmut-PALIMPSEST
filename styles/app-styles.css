@@ -1,0 +1,141 @@
+.info-row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- 2. 图标按钮：Apple 风格 + 深绿交互 --- */
+.icon-btn {
+  margin: 4px;
+  background: rgba(255, 255, 255, 0.6); /* 半透明玻璃感 */
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px; /* 稍微调圆一点 */
+  padding: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: #243127; /* 悬停变为深绿色 */
+  border-color: #243127;
+  transform: translateY(-2px);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid #a9b8ab;
+  outline-offset: 2px;
+}
+
+.icon-btn i, .icon-btn svg {
+  width: 18px;
+  height: 18px;
+  color: #4f5b53; /* 默认灰绿色文字 */
+  transition: color 0.3s ease;
+}
+
+.icon-btn:hover i, .icon-btn:hover svg {
+  color: #ffffff; /* 悬停时图标变白 */
+}
+
+.icon-btn svg {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.hidden{ display: none !important; }
+
+/* --- 3. 灰绿色圆形进度条 (Loading Spinner) --- */
+.loading-spinner {
+  --p: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  margin: 4px;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading-spinner::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  /* 使用深绿色作为进度条颜色 */
+  background: conic-gradient(#243127 calc(var(--p) * 1%), rgba(36, 49, 39, 0.1) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+}
+
+.loading-spinner::after {
+  content: attr(data-pct);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #243127; /* 深绿色百分比文字 */
+}
+
+.loading-spinner[data-pct="100"]::after{
+  content: "";
+  opacity: 0;
+}
+
+/* --- 针对原生 input[type="range"] 的样式重构 --- */
+
+input[type="range"] {
+  -webkit-appearance: none; /* 移除系统默认样式 */
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 1. 轨道 (Track) 样式 - 浅灰色背景 */
+input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(0, 0, 0, 0.05);
+  height: 6px;
+  border-radius: 10px;
+}
+
+/* 2. 滑块头 (Thumb) 样式 - 核心修复：改为浅绿色 */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  background-color: #a9b8ab !important; /* 你的浅绿色 */
+  border-radius: 50%;
+  border: 2px solid #ffffff; /* 白色边框增加精致感 */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-top: -6px; /* 居中对齐轨道 */
+  transition: all 0.2s ease;
+}
+
+/* 3. 鼠标悬停时滑块头变深绿色 */
+input[type="range"]:hover::-webkit-slider-thumb {
+  background-color: #243127 !important; /* 悬停深绿色 */
+  transform: scale(1.1);
+}
+
+/* 火狐浏览器适配 (可选) */
+input[type="range"]::-moz-range-thumb {
+  height: 18px; width: 18px;
+  background-color: #a9b8ab;
+  border-radius: 50%; border: 2px solid #ffffff;
+}
+input[type="range"]::-moz-range-track {
+  background: rgba(0, 0, 0, 0.05); height: 6px; border-radius: 10px;
+}
